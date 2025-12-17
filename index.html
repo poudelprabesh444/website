@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- SEO -->
+  <title>Prabin Poudel | Web Developer & UI/UX Designer</title>
+  <meta name="description" content="Prabin Poudel – Web Developer, UI/UX Designer, Editor and Cybersecurity learner. Class 10 student at Kalika Manavgyan Secondary School." />
+  <meta name="author" content="Prabin Poudel" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --primary: #6366f1;
+      --secondary: #a855f7;
+      --accent: #ec4899;
+      --bg-dark: #020617;
+      --bg-light: #f8fafc;
+      --text-dark: #f8fafc;
+      --text-light: #020617;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: var(--bg-dark);
+      color: var(--text-dark);
+      transition: background 0.4s, color 0.4s;
+      overflow-x: hidden;
+    }
+
+    body.light {
+      background: var(--bg-light);
+      color: var(--text-light);
+    }
+
+    /* BACKGROUND 3D BLOBS */
+    .blob {
+      position: fixed;
+      width: 420px;
+      height: 420px;
+      filter: blur(45px);
+      background: radial-gradient(circle, var(--primary), transparent 60%),
+                  radial-gradient(circle at bottom right, var(--accent), transparent 60%);
+      animation: float 14s infinite alternate ease-in-out;
+      z-index: -1;
+    }
+    .blob.one { top: -120px; left: -120px; }
+    .blob.two { bottom: -120px; right: -120px; animation-delay: 4s; }
+
+    @keyframes float {
+      from { transform: translateY(0) translateX(0); }
+      to { transform: translateY(60px) translateX(40px); }
+    }
+
+    /* NAVBAR */
+    nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      padding: 16px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      backdrop-filter: blur(12px);
+      background: rgba(0,0,0,0.45);
+      z-index: 1000;
+    }
+    body.light nav { background: rgba(255,255,255,0.75); }
+
+    nav h1 { font-size: 22px; font-weight: 700; }
+
+    nav a {
+      margin: 0 14px;
+      text-decoration: none;
+      color: inherit;
+      font-weight: 500;
+      position: relative;
+    }
+    nav a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -5px;
+      width: 0;
+      height: 2px;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      transition: width 0.3s;
+    }
+    nav a:hover::after { width: 100%; }
+
+    .toggle {
+      border: none;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: white;
+      padding: 8px 12px;
+      border-radius: 50%;
+      cursor: pointer;
+    }
+
+    /* SECTIONS */
+    section {
+      max-width: 1100px;
+      margin: auto;
+      padding: 130px 40px;
+    }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      align-items: center;
+      gap: 50px;
+    }
+
+    .hero h2 {
+      font-size: 52px;
+      line-height: 1.2;
+    }
+
+    .hero span {
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p { margin-top: 15px; font-size: 18px; opacity: 0.9; }
+
+    /* PHOTO */
+    .photo-frame {
+      width: 260px;
+      height: 260px;
+      border:#6366f1 solid 6px;
+      padding: 6px;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      margin: auto;
+      box-shadow: 0 25px 60px rgba(0,0,0,0.5);
+      animation: float 6s infinite alternate ease-in-out;
+    }
+
+
+
+    body.light .photo { background: #fff; }
+
+    /* GLASS CARD */
+    .glass {
+      background: rgba(255,255,255,0.08);
+      backdrop-filter: blur(14px);
+      border-radius: 24px;
+      padding: 45px;
+    }
+    body.light .glass { background: rgba(255,255,255,0.9); }
+
+    /* SKILLS */
+    .skills {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 25px;
+      margin-top: 30px;
+    }
+
+    .skill {
+      padding: 30px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: white;
+      text-align: center;
+      transition: transform 0.3s;
+    }
+
+    .skill:hover { transform: translateY(-8px); }
+
+    footer {
+      text-align: center;
+      padding: 30px;
+      opacity: 0.7;
+    }
+
+    /* SCROLL ANIMATION */
+    .reveal { opacity: 0; transform: translateY(40px); transition: 0.6s ease; }
+    .reveal.show { opacity: 1; transform: translateY(0); }
+
+    @media(max-width: 768px) {
+      section { padding: 110px 25px; }
+      .hero h2 { font-size: 36px; }
+      nav { padding: 15px 20px; }
+    }
+  
+    /* CONTACT FORM */
+    .contact-form {
+      margin-top: 25px;
+      display: grid;
+      gap: 18px;
+      max-width: 600px;
+    }
+
+    .contact-form input,
+    .contact-form textarea {
+      padding: 14px;
+      border-radius: 14px;
+      border: none;
+      font-family: inherit;
+      font-size: 16px;
+    }
+
+    .contact-form button {
+      padding: 14px;
+      border: none;
+      border-radius: 16px;
+      font-size: 16px;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: white;
+      cursor: pointer;
+      transition: transform 0.3s;
+    }
+
+    .contact-form button:hover { transform: translateY(-3px); }
+      .map iframe{
+      width:100%;
+      height:320px;
+      border:0;
+      border-radius:18px;
+    }
+
+    /* INTERNSHIP READY CTA */
+    .cta{
+      display:inline-block;
+      margin-top:25px;
+      padding:14px 26px;
+      border-radius:18px;
+      background:linear-gradient(135deg,var(--primary),var(--accent));
+      color:white;
+      text-decoration:none;
+      font-weight:600;
+      box-shadow:0 20px 40px rgba(0,0,0,0.4);
+    }
+  </style>
+  <script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js" defer></script>
+</head>
+<body>
+  
+
+
+<div class="blob one"></div>
+<div class="blob two"></div>
+<div class="blob one" style="top:30%; left:60%; animation-delay:6s"></div>
+
+<nav>
+  <h1>Prabin Poudel</h1>
+  <div>
+    <a href="#about">About</a>
+    <a href="#journey">Journey</a>
+    <a href="#skills">Skills</a>
+    <button class="toggle" onclick="toggleMode()">☀️</button>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="reveal">
+    <h2>Hi, I'm <span>Prabin Poudel</span></h2>
+    <p>Web Developer • UI/UX Designer • Editor • Cybersecurity Learner</p>
+    <p>A Class 10 student at Kalika Manavgyan Secondary School with a strong passion for technology, creativity, and secure digital systems.</p>
+    <a href="Prabin_Poudel_Resume.pdf" class="cta" download>Download Resume</a>
+  </div>
+  <div class="photo-frame reveal">
+    <img src="doi.jpg" alt="Prabin Poudel">
+  </div>
+</section>
+
+<section id="about" class="glass reveal">
+  <h2>About Me</h2>
+  <p>I am a curious and motivated student who enjoys building modern websites and designing user-friendly interfaces. Alongside development and design, I am learning ethical hacking to understand how systems work internally and how they can be protected.</p>
+</section>
+
+<section id="journey" class="glass reveal">
+  <h2>My Journey</h2>
+  <p>
+    My journey into technology started with curiosity about how websites and applications work. I began by learning basic HTML and CSS, experimenting with simple layouts and colors. Over time, this curiosity grew into a passion, and I started learning JavaScript, UI/UX principles, and creative editing.
+    <br><br>
+    As I progressed, I realized that great technology is not only about functionality but also about user experience and security. This led me to explore ethical hacking and cybersecurity, helping me understand how digital systems can be both built and protected.
+    <br><br>
+    Currently studying in Class 10 at Kalika Manavgyan Secondary School, I balance academics with self-learning and practice. I believe consistency, curiosity, and creativity will guide me toward a successful future in technology.
+  </p>
+</section>
+
+
+<section id="skills" class="reveal">
+  <h2>Skills</h2>
+  <div class="skills">
+    <div class="skill">Web Development</div>
+    <div class="skill">UI / UX Design</div>
+    <div class="skill">Editing</div>
+    <div class="skill">Ethical Hacking</div>
+  </div>
+</section>
+
+<section id="contact" class="glass reveal">
+  <h2>Contact Me</h2>
+  <p>If you want to collaborate, apply for internships, or discuss ideas, feel free to reach out.</p>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:30px;">
+  <h2>Contact Me</h2>
+  <p>If you want to connect with me, collaborate on a project, or just say hello, feel free to send me a message.</p>
+  <form class="contact-form" id="contactForm">
+    <input type="text" placeholder="Your Name" required />
+    <input type="email" placeholder="Your Email" required />
+    <textarea rows="5" placeholder="Your Message" required></textarea>
+    <button type="submit">Send Message</button>
+  </form>
+    
+  </div>
+</section>
+<footer>© 2025 Prabin Poudel</footer>
+<script>
+  function toggleMode() {
+    document.body.classList.toggle('light');
+  }
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) entry.target.classList.add('show');
+    });
+  });
+  reveals.forEach(el => observer.observe(el));
+  (function(){
+    emailjs.init('YOUR_PUBLIC_KEY');
+  })();
+
+  document.getElementById('contactForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    emailjs.sendForm('YOUR_SERVICE_ID','YOUR_TEMPLATE_ID', this)
+      .then(() => {
+        alert('Message sent successfully!');
+        this.reset();
+      }, (error) => {
+        alert('Failed to send message');
+      });
+  });
+</script>
+
+</body>
+</html>
